@@ -1,5 +1,5 @@
 <!--
-Gabarit AI-ReadyContext 0.1 — plan d’exécution auto-suffisant.
+Gabarit AI-ReadyLayout 0.4 — plan d’exécution auto-suffisant.
 Sert aux tâches tenant de plusieurs dizaines d’appels d’outils.
 Critère de qualité : un agent démarré dans un contexte frais doit pouvoir
 exécuter ce plan sans aucune information supplémentaire.

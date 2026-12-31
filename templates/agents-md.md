@@ -1,5 +1,5 @@
 <!--
-Gabarit AI-ReadyContext 0.1 — fichier AGENTS.md racine.
+Gabarit AI-ReadyLayout 0.4 — fichier AGENTS.md racine.
 Copier ce fichier à la racine du dépôt, remplir les crochets, supprimer ce commentaire.
 Règles de remplissage :
 - au plus 150 lignes au total ;

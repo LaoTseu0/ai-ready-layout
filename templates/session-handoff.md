@@ -1,5 +1,5 @@
 <!--
-Gabarit AI-ReadyContext 0.1 — relais de session.
+Gabarit AI-ReadyLayout 0.4 — relais de session.
 Un fichier par session de travail longue, mis à jour à chaque jalon.
 Il permet de compacter ou de changer d’agent sans perdre l’état.
 -->
