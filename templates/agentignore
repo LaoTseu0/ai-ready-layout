@@ -1,0 +1,25 @@
+# AI-ReadyContext 0.3 — exemple de `.agentignore`.
+# Copier ce fichier à la racine du dépôt sous le nom `.agentignore`.
+# Il liste les chemins EXCUS de l'ensemble de lecture par défaut des agents (SPEC §7).
+#
+# Règles :
+# - ne jamais y mettre : tests, CONTRACT.md, AGENTS.md (signaux à forte valeur) ;
+# - la note « ne pas lire les chemins de .agentignore » doit exister dans l'AGENTS.md racine ;
+# - l'agent Intégrateur-doc est exempté (SPEC 8.3) : c'est lui qui lit docs/ et .agent-log/.
+
+# Documentation humaine (verbeuse, pour humains) — lue par l'Intégrateur-doc seulement
+docs/
+
+# File de journalisation des agents — lue par l'Intégrateur-doc seulement (SPEC §8)
+.agent-log/
+
+# Artefacts générés, builds et couverture
+dist/
+build/
+coverage/
+
+# Dépendances et verroux
+node_modules/
+*.lock
+package-lock.json
+pnpm-lock.yaml
