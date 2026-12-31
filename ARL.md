@@ -1,8 +1,8 @@
-# AI-ReadyLayout 0.5
+# AI-ReadyLayout 0.1
 
 Standard d'agencement de dépôt pour les dépôts de code travaillés par des agents IA.
 
-- **Version** : 0.5, décembre 2026.
+- **Version** : 0.1, décembre 2026.
 - **Portée** : tout dépôt git modifié par un ou plusieurs agents de codage (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, agents maison).
 - **Orientation** : TypeScript. Les conventions citées (`contract.ts`, schémas vérifiables, tests d'architecture) en découlent.
 - **Standard voisin** : AI-ReadyDoc pour l'arbre de documentation d'un dépôt.
@@ -78,32 +78,7 @@ Principe : **la documentation est une préoccupation séparée, intégrée de fa
 - 9.1. **RECOMMANDÉ.** L'exploration (lire beaucoup de fichiers pour répondre à une question) est déléguée à un sous-agent à fenêtre isolée, qui rend une synthèse bornée (environ 2 000 jetons). Les chaînes de sous-agents restent plates : un niveau.
 - 9.2. **OBLIGATOIRE.** Pas de sous-agents parallèles sur une même zone d'écriture.
 
-## 10. Erreurs et vérification
-
-- 10.1. **RECOMMANDÉ.** Les tentatives échouées et les messages d'erreur restent en contexte : c'est le signal le moins cher pour ne pas refaire les mêmes pas. On injecte les vrais résultats de tests plutôt que leur description.
-- 10.2. **OBLIGATOIRE.** « Terminé » se définit par des vérifications exécutables (tests, linters, builds), jamais par avis.
-- 10.3. **RECOMMANDÉ.** Toute règle ajoutée aux instructions cite la panne observée qui la motive ou la commande qui la vérifie.
-
-## 11. Mesure
-
-- 11.1. **RECOMMANDÉ.** Avant de modifier le contexte (règle, skill, serveur MCP), identifier 3 à 5 tâches représentatives ; après, les rejouer et comparer : terminé sans correction, nombre de tours, jetons consommés. Les jetons par session et le taux de succès sont suivis dans le temps ; sans mesure, toute optimisation est une croyance.
-
-## 12. Antipatterns
-
-Interdits sans exception :
-
-- Mettre une valeur volatile dans le préfixe stable du prompt : chaque changement casse le cache.
-- Inclure un fichier entier quand un chemin et un résumé suffisent ; lire un arbre de documentation en mode groupé.
-- Dupliquer une règle : une règle, un endroit, des références ailleurs.
-- Faire confiance à une fenêtre « d'un million de jetons » ou croire que « le modèle sait » : la précision dégrade bien avant, et ce qui n'est pas dans la fenêtre n'existe pas.
-- Purger les erreurs du contexte pour « nettoyer » : c'est du signal.
-- Ajouter une règle sans panne observée ni commande de vérification.
-- Créer un module central dont toutes les dépendances passent : la compartmentalisation devient impossible.
-- Donner l'accès en lecture à tout le dépôt « au cas où » : l'agent finira par tout lire.
-- Sortir la doc du dépôt « pour alléger le contexte » : elle pourrit et dérive du code ; on l'exclut de la lecture agent, on ne l'éloigne pas.
-- Mettre les tests ou les contrats dans `.agentignore` : on coupe l'agent de sa meilleure source de signal.
-
-## 13. Dépôt conforme : checklist
+## 10. Dépôt conforme : checklist
 
 - [ ] `AGENTS.md` racine d'au plus 150 lignes, versionné, sans duplication, routé vers la documentation.
 - [ ] Chaque module est une unité de contexte : code, tests, `contract.ts`, `AGENTS.md`.
@@ -114,13 +89,8 @@ Interdits sans exception :
 - [ ] (Si journalisation) File `.agent-log/` et Intégrateur-doc définis, avec déclencheur et critères de triage écrits.
 - [ ] Critères de fin de tâche = commandes exécutables.
 - [ ] Ensemble d'outils minimal et justifié.
-- [ ] 3 à 5 tâches de référence identifiées pour mesurer les changements de contexte.
 
-## 14. Versionnage
+## 11. Versionnage
 
-- 0.5 (décembre 2026) : `SPEC.md` renommé `ARL.md` ; suppression de la section Sessions longues (plus de plan d'exécution écrit) et des gabarits `templates/execution-plan.md` et `templates/session-handoff.md` ; références « SPEC » remplacées par « ARL » ; allègement de §3, §4 et §8 ; checklist alignée ; renumérotation.
-- 0.4 (décembre 2026) : renommage AI-ReadyLayout, orientation TypeScript ; contrat unique `contract.ts` par module ; refiltrage minimaliste (règles fusionnées, sections compressées).
-- 0.3 (décembre 2026) : documentation hors contexte agent, journal et Intégrateur-doc, affinage de l'unité de contexte.
-- 0.2 (décembre 2026) : ajout de la section Layout et contrats et du gabarit d'arborescence `templates/repo-layout.md`.
 - 0.1 (décembre 2026) : première version.
-- Toute modification lève la version mineure et se note dans `README.md`.
+- Toute modification lève la version mineure et s'ajoute à cette liste.

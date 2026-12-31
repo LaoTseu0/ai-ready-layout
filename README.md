@@ -1,6 +1,6 @@
 # AI-ReadyLayout
 
-Standard d'agencement de dépôt pour dépôts de code travaillés par des agents IA. Version 0.5.
+Standard d'agencement de dépôt pour dépôts de code travaillés par des agents IA. Version 0.1.
 
 ## Contenu
 
@@ -17,7 +17,7 @@ Standard d'agencement de dépôt pour dépôts de code travaillés par des agent
 3. Structurer le dépôt en unités de contexte : un module = code, tests, `contract.ts`, `AGENTS.md` (voir `templates/repo-layout.md`).
 4. Copier `templates/agentignore` en `.agentignore` à la racine et le référencer dans l'`AGENTS.md`.
 5. Adopter le gabarit de journal pour la documentation.
-6. Vérifier la conformité avec la checklist de la section 13 de `ARL.md`.
+6. Vérifier la conformité avec la checklist de la section 10 de `ARL.md`.
 
 Le standard est agnostique des agents : il s'applique à Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot et aux agents maison. Il est orienté TypeScript pour le code : contrat unique `contract.ts` par module, schémas vérifiables aux frontières runtime.
 
@@ -29,6 +29,4 @@ Le standard est agnostique des agents : il s'applique à Claude Code, Codex, Cur
 - OpenAI, cookbook Agents SDK (mémoire de session) et ExecPlans Codex (2025-2026).
 - LangChain, « Context Engineering for Agents » (2025).
 - Cognition, « Don't Build Multi-Agents » (2025).
-
-## Versions
 

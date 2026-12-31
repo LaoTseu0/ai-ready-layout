@@ -1,5 +1,5 @@
 <!--
-AI-ReadyLayout 0.4 — arborescence exemple d'un dépôt compartmentalisé.
+AI-ReadyLayout 0.1 — arborescence exemple d'un dépôt compartmentalisé.
 Illustre les sections 5, 6 et 7 d'ARL.md. Ce n'est pas un gabarit à remplir :
 on adapte la profondeur au projet (un petit dépôt peut tenir en trois modules).
 -->

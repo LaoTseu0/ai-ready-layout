@@ -1,5 +1,5 @@
 <!--
-AI-ReadyLayout 0.4 — entrée de journal : .agent-log/<date>-<scope>.md
+AI-ReadyLayout 0.1 — entrée de journal : .agent-log/<date>-<scope>.md
 Un fichier par activité, append-only pour les workers (ARL 7.1).
 L'Intégrateur-doc lit la file, trie, met à jour la doc, puis supprime le fichier traité (ARL 7.3).
 Entrée minimale : ne pas y déverser du contexte (ARL 7.3).
