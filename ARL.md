@@ -1,8 +1,8 @@
-# AI-ReadyLayout 0.4
+# AI-ReadyLayout 0.5
 
 Standard d'agencement de dépôt pour les dépôts de code travaillés par des agents IA.
 
-- **Version** : 0.4, décembre 2026.
+- **Version** : 0.5, décembre 2026.
 - **Portée** : tout dépôt git modifié par un ou plusieurs agents de codage (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, agents maison).
 - **Orientation** : TypeScript. Les conventions citées (`contract.ts`, schémas vérifiables, tests d'architecture) en découlent.
 - **Standard voisin** : AI-ReadyDoc pour l'arbre de documentation d'un dépôt.
@@ -49,7 +49,7 @@ Principe : **l'unité de contexte doit être l'unité de travail.** Un agent qui
 - 5.4. **OBLIGATOIRE.** À une frontière runtime (HTTP, file de messages), le contrat est un schéma vérifiable (zod, JSON Schema) dont les types sont dérivés : une seule source de vérité.
 - 5.5. **OBLIGATOIRE.** Chaque tâche est scopée : un glob de chemins, les contrats référencés, des critères de fin scopés. Le harnais n'injecte que les fichiers d'instructions du scope.
 - 5.6. **OBLIGATOIRE.** Chaque agent a exactement une zone d'écriture et n'accède qu'aux chemins et outils de son scope ; l'accès « au cas où » est interdit.
-- 5.7. **RECOMMANDÉ.** Une tâche qui ne tient pas dans le contexte d'un seul module se découpe aux frontières de contrat : on change le contrat d'abord, puis les implémentations scopées. La coordination entre agents passe par le plan d'exécution, pas par un contexte partagé.
+- 5.7. **RECOMMANDÉ.** Une tâche qui ne tient pas dans le contexte d'un seul module se découpe aux frontières de contrat : on change le contrat d'abord, puis les implémentations scopées. La coordination entre agents passe par le découpage en tâches scopées, pas par un contexte partagé.
 
 ## 6. Documentation et `.agentignore`
 
@@ -73,29 +73,22 @@ Principe : **la documentation est une préoccupation séparée, intégrée de fa
 - 8.1. **RECOMMANDÉ.** Ensemble d'outils actif minimal et sans chevauchement : au plus 20 outils ; tout serveur MCP ou skill ajouté justifie son coût en jetons par un gain mesuré.
 - 8.2. **RECOMMANDÉ.** Les définitions d'outils ne changent pas en cours de session : on masque, on ne retire pas.
 
-## 9. Sessions longues
+## 9. Sous-agents
 
-- 9.1. **RECOMMANDÉ.** Toute tâche tenant de plusieurs dizaines d'appels d'outils reçoit un plan d'exécution auto-suffisant (gabarit `templates/execution-plan.md`) et un fichier de relais de session (gabarit `templates/session-handoff.md`).
-- 9.2. **OBLIGATOIRE.** Un plan énonce but, critères de fin, contraintes, étapes, impasses ; un agent démarré dans un contexte frais doit pouvoir l'exécuter sans information supplémentaire.
-- 9.3. **OBLIGATOIRE.** La compaction purge d'abord les vieilles sorties d'outils, puis résume en préservant décisions, bugs non résolus, tentatives échouées et étape suivante. Elle n'est acceptable que si elle est réversible : tout ce qui quitte le contexte reste atteignable par un chemin (fichier, URL, git). On compacte aux jalons, pas en pleine implémentation.
-- 9.4. **RECOMMANDÉ.** La liste de tâches et l'objectif courant sont récités en fin de contexte pour contrer le biais positionnel.
+- 9.1. **RECOMMANDÉ.** L'exploration (lire beaucoup de fichiers pour répondre à une question) est déléguée à un sous-agent à fenêtre isolée, qui rend une synthèse bornée (environ 2 000 jetons). Les chaînes de sous-agents restent plates : un niveau.
+- 9.2. **OBLIGATOIRE.** Pas de sous-agents parallèles sur une même zone d'écriture.
 
-## 10. Sous-agents
+## 10. Erreurs et vérification
 
-- 10.1. **RECOMMANDÉ.** L'exploration (lire beaucoup de fichiers pour répondre à une question) est déléguée à un sous-agent à fenêtre isolée, qui rend une synthèse bornée (environ 2 000 jetons). Les chaînes de sous-agents restent plates : un niveau.
-- 10.2. **OBLIGATOIRE.** Pas de sous-agents parallèles sur une même zone d'écriture.
+- 10.1. **RECOMMANDÉ.** Les tentatives échouées et les messages d'erreur restent en contexte : c'est le signal le moins cher pour ne pas refaire les mêmes pas. On injecte les vrais résultats de tests plutôt que leur description.
+- 10.2. **OBLIGATOIRE.** « Terminé » se définit par des vérifications exécutables (tests, linters, builds), jamais par avis.
+- 10.3. **RECOMMANDÉ.** Toute règle ajoutée aux instructions cite la panne observée qui la motive ou la commande qui la vérifie.
 
-## 11. Erreurs et vérification
+## 11. Mesure
 
-- 11.1. **RECOMMANDÉ.** Les tentatives échouées et les messages d'erreur restent en contexte : c'est le signal le moins cher pour ne pas refaire les mêmes pas. On injecte les vrais résultats de tests plutôt que leur description.
-- 11.2. **OBLIGATOIRE.** « Terminé » se définit par des vérifications exécutables (tests, linters, builds), jamais par avis.
-- 11.3. **RECOMMANDÉ.** Toute règle ajoutée aux instructions cite la panne observée qui la motive ou la commande qui la vérifie.
+- 11.1. **RECOMMANDÉ.** Avant de modifier le contexte (règle, skill, serveur MCP), identifier 3 à 5 tâches représentatives ; après, les rejouer et comparer : terminé sans correction, nombre de tours, jetons consommés. Les jetons par session et le taux de succès sont suivis dans le temps ; sans mesure, toute optimisation est une croyance.
 
-## 12. Mesure
-
-- 12.1. **RECOMMANDÉ.** Avant de modifier le contexte (règle, skill, serveur MCP), identifier 3 à 5 tâches représentatives ; après, les rejouer et comparer : terminé sans correction, nombre de tours, jetons consommés. Les jetons par session et le taux de succès sont suivis dans le temps ; sans mesure, toute optimisation est une croyance.
-
-## 13. Antipatterns
+## 12. Antipatterns
 
 Interdits sans exception :
 
@@ -110,22 +103,22 @@ Interdits sans exception :
 - Sortir la doc du dépôt « pour alléger le contexte » : elle pourrit et dérive du code ; on l'exclut de la lecture agent, on ne l'éloigne pas.
 - Mettre les tests ou les contrats dans `.agentignore` : on coupe l'agent de sa meilleure source de signal.
 
-## 14. Dépôt conforme : checklist
+## 13. Dépôt conforme : checklist
 
 - [ ] `AGENTS.md` racine d'au plus 150 lignes, versionné, sans duplication, routé vers la documentation.
 - [ ] Chaque module est une unité de contexte : code, tests, `contract.ts`, `AGENTS.md`.
 - [ ] Des tests d'architecture vérifient les frontières et l'acyclicité du graphe de dépendances.
 - [ ] Chaque tâche déclare un scope (glob), ses contrats référencés et ses tests scopés.
 - [ ] `.agentignore` présent à la racine, référencé par l'`AGENTS.md` ; jamais de tests, `contract.ts` ni `AGENTS.md` dedans.
-- [ ] Doc humaine centralisée dans `docs/`, exclue de la lecture agent ; chaque page a un résumé « quoi / quand lire ».
+- [ ] Doc humaine centralisée dans `docs/`, exclue de la lecture agent.
 - [ ] (Si journalisation) File `.agent-log/` et Intégrateur-doc définis, avec déclencheur et critères de triage écrits.
-- [ ] Gabarits de plan d'exécution et de relais de session disponibles.
 - [ ] Critères de fin de tâche = commandes exécutables.
 - [ ] Ensemble d'outils minimal et justifié.
 - [ ] 3 à 5 tâches de référence identifiées pour mesurer les changements de contexte.
 
-## 15. Versionnage
+## 14. Versionnage
 
+- 0.5 (décembre 2026) : `SPEC.md` renommé `ARL.md` ; suppression de la section Sessions longues (plus de plan d'exécution écrit) et des gabarits `templates/execution-plan.md` et `templates/session-handoff.md` ; références « SPEC » remplacées par « ARL » ; allègement de §3, §4 et §8 ; checklist alignée ; renumérotation.
 - 0.4 (décembre 2026) : renommage AI-ReadyLayout, orientation TypeScript ; contrat unique `contract.ts` par module ; refiltrage minimaliste (règles fusionnées, sections compressées).
 - 0.3 (décembre 2026) : documentation hors contexte agent, journal et Intégrateur-doc, affinage de l'unité de contexte.
 - 0.2 (décembre 2026) : ajout de la section Layout et contrats et du gabarit d'arborescence `templates/repo-layout.md`.

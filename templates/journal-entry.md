@@ -1,8 +1,8 @@
 <!--
 AI-ReadyLayout 0.4 — entrée de journal : .agent-log/<date>-<scope>.md
-Un fichier par activité, append-only pour les workers (SPEC 7.1).
-L'Intégrateur-doc lit la file, trie, met à jour la doc, puis supprime le fichier traité (SPEC 7.3).
-Entrée minimale : ne pas y déverser du contexte (SPEC 7.3).
+Un fichier par activité, append-only pour les workers (ARL 7.1).
+L'Intégrateur-doc lit la file, trie, met à jour la doc, puis supprime le fichier traité (ARL 7.3).
+Entrée minimale : ne pas y déverser du contexte (ARL 7.3).
 -->
 
 # Activité : [titre court]
@@ -17,7 +17,7 @@ Entrée minimale : ne pas y déverser du contexte (SPEC 7.3).
 
 ## Impact documentaire possible
 
-À cocher par le worker ; l'Intégrateur-doc tranche (SPEC 7.2).
+À cocher par le worker ; l'Intégrateur-doc tranche (ARL 7.2).
 
 - [ ] Rien — changement interne, sans effet visible.
 - [ ] Contrat modifié → mettre à jour le `contract.ts` du module.
